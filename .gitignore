@@ -12,3 +12,10 @@ result
 # OS files
 .DS_Store
 Thumbs.db
+
+# nix files
+*.nix
+
+# devenv
+.devenv
+
