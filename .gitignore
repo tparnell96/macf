@@ -1,5 +1,6 @@
 # Build artifacts
 macf
+result
 
 # Editor files
 *.swp

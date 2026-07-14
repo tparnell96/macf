@@ -55,9 +55,55 @@ Or use the provided installation script:
 - Outputs results to standard output or a specified file.
 - Verbose mode for detailed output.
 
+## Installation
+
+### Traditional (Linux/macOS)
+
+```bash
+./install.sh
+```
+
+### NixOS / Nix
+
+**Ad-hoc (without installing):**
+
+```bash
+nix run github:hexabyte8/macf -- <mac_address> <format>
+```
+
+**Install to user profile:**
+
+```bash
+nix profile install github:hexabyte8/macf
+```
+
+**NixOS module** — add to your `flake.nix`:
+
+```nix
+{
+  inputs.macf.url = "github:hexabyte8/macf";
+
+  outputs = { nixpkgs, macf, ... }: {
+    nixosConfigurations.your-hostname = nixpkgs.lib.nixosSystem {
+      modules = [
+        macf.nixosModules.default
+        { programs.macf.enable = true; }
+      ];
+    };
+  };
+}
+```
+
+**Home Manager** — add the package directly:
+
+```nix
+home.packages = [ inputs.macf.packages.${pkgs.system}.default ];
+```
+
 ## Usage
 
 ### Syntax
 
 ```bash
 macf [MAC_ADDRESS] FORMAT [-f FILE] [-v]
+```
